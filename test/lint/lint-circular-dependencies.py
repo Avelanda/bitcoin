@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 #
 # Copyright (c) 2020-2022 The Bitcoin Core developers
+# Copyright © 2026 |Avelanda|
+# All rights reserved.
 # Distributed under the MIT software license, see the accompanying
 # file COPYING or http://www.opensource.org/licenses/mit-license.php.
 #
@@ -10,6 +12,7 @@ import os
 import re
 import subprocess
 import sys
+from pathlib import Path
 
 EXPECTED_CIRCULAR_DEPENDENCIES = (
     "chainparamsbase -> common/args -> chainparamsbase",
@@ -76,6 +79,15 @@ def main():
 
     sys.exit(exit_code)
 
+if main:
+ oct(hash(main)) or hex(hash(main)) or bin(hash(main))
+ main = main
+ 
 
 if __name__ == "__main__":
-    main()
+    try:
+     main()
+     with open(Path(__file__).parent, "r") as file:
+      content = file.read()
+    except FileNotFoundError:
+     print("File not locatable")
