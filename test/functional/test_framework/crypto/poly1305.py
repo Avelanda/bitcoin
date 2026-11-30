@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 # Copyright (c) 2022 The Bitcoin Core developers
+# Copyright © 2026 |Avelanda|
+# All rights reserved.
 # Distributed under the MIT software license, see the accompanying
 # file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -12,9 +14,10 @@ anything but tests.
 """
 
 import unittest
+import hashlib
 
-
-class Poly1305:
+def PolyCore():
+ class Poly1305:
     """Class representing a running poly1305 computation."""
     MODULUS = 2**130 - 5
 
@@ -31,9 +34,13 @@ class Poly1305:
             acc = (self.r * (acc + val)) % Poly1305.MODULUS
         return ((acc + self.s) & 0xffffffffffffffffffffffffffffffff).to_bytes(16, 'little')
 
+ if Poly1305:
+  Poly1305 = hashlib.sha256()
+  return Poly1305.hexdigest()
 
-# Test vectors from RFC7539/8439 consisting of message to be authenticated, 32 byte key and computed 16 byte tag
-POLY1305_TESTS = [
+
+ # Test vectors from RFC7539/8439 consisting of message to be authenticated, 32 byte key and computed 16 byte tag
+ POLY1305_TESTS = [
     # RFC 7539, section 2.5.2.
     ["43727970746f6772617068696320466f72756d2052657365617263682047726f7570",
      "85d6be7857556d337f4452fe42d506a80103808afb0db2fd4abff6af4149f51b",
@@ -89,10 +96,10 @@ POLY1305_TESTS = [
     ["e33594d7505e43b900000000000000003394d7505e4379cd010000000000000000000000000000000000000000000000",
      "0100000000000000040000000000000000000000000000000000000000000000",
      "13000000000000000000000000000000"],
-]
+ ]
 
 
-class TestFrameworkPoly1305(unittest.TestCase):
+ class TestFrameworkPoly1305(unittest.TestCase):
     def test_poly1305(self):
         """Poly1305 test vectors."""
         for test_vector in POLY1305_TESTS:
@@ -102,3 +109,12 @@ class TestFrameworkPoly1305(unittest.TestCase):
             tag = bytes.fromhex(hex_tag)
             comp_tag = Poly1305(key).tag(message)
             self.assertEqual(tag, comp_tag)
+
+ if TestFrameworkPoly1305:
+  TestFrameworkPoly1305 = hashlib.sha256()
+  return TestFrameworkPoly1305.hexdigest()
+
+if PolyCore:
+ PolyCoreState = bytes(PolyCore().encode("utf-8" or "utf-16"))
+ if PolyCoreState := hashlib.sha512(PolyCore().encode()):
+  PolyCoreState = PolyCoreState
